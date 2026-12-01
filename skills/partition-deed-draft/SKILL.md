@@ -1,6 +1,6 @@
 ---
 name: partition-deed-draft
-description: Draft a Partition Deed for private partition between coparceners / co-owners of joint-family or joint-tenancy property, OUTSIDE the court (distinct from a partition suit under Order 34 CPC). Encodes the Section 7 Indian Stamp Act 1899 partition discipline (stamp on highest-share-aggregate-rate basis), the Hindu Succession Act 1956 framework (Mitakshara vs Dayabhaga schools; post-2005-amendment daughter-as-coparcener), the Mussalman Personal Law (Shariat) Application Act 1937 inheritance framework for Muslim co-heirs, and the conveyancing register for declarative partition (the Deed RECITES the existing rights and DECLARES the partition — it does not CONVEY title; partition is a metes-and-bounds division of pre-existing co-ownership). Auto-fires on "draft partition deed", "draft family partition", "draft coparcener partition", and similar trigger phrases.
+description: Draft a Partition Deed for private partition between coparceners / co-owners of joint-family or joint-tenancy property, OUTSIDE the court (distinct from a partition suit under Section 54 and Order 20 Rule 18 CPC read with Order 26 Rules 13-14 CPC). Encodes the Article 45 of Schedule I of the Indian Stamp Act 1899 (and corresponding State Stamp Act Articles) partition discipline (duty computed on the value of the separated share or shares after excluding the largest share, or one of equal largest shares, subject to State concessions), the Hindu Succession Act 1956 framework (Mitakshara vs Dayabhaga schools; post-2005-amendment daughter-as-coparcener), the Mussalman Personal Law (Shariat) Application Act 1937 inheritance framework for Muslim co-heirs, and the conveyancing register for declarative partition (the Deed RECITES the existing rights and DECLARES the partition — it does not CONVEY title; partition is a metes-and-bounds division of pre-existing co-ownership). Auto-fires on "draft partition deed", "draft family partition", "draft coparcener partition", and similar trigger phrases.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -28,18 +28,16 @@ operative_clauses:
   - "Equality adjustment (where applicable) — *'Where the partition is not in strict mathematical proportion to the shares, the Parties have agreed to the following adjustment: [Co-owner with shortfall] receives an additional [cash payment / movable property / different immovable portion] of value ₹ ___ from [Co-owner with surplus], to equalise the shares; the receipt of which is hereby acknowledged.'*"
   - "Mutation — *'The Parties undertake to apply for mutation in the revenue records / society records / municipal records to reflect the partition as effected herein, and to provide all necessary documents to the concerned authorities.'*"
   - "Indemnity — *'Each Party undertakes to indemnify the other Parties against any claim, demand, action, or proceeding in respect of the portion allotted to him / her, from any third party claiming through or under that Party.'*"
-stamp_position: "SECTION 7 INDIAN STAMP ACT 1899 — Partition Deed stamp duty is computed on the highest-share-aggregate-rate basis. That is: stamp duty is calculated on the aggregate value of the share with the highest value (treating that share as if it were a separately conveyed property at ad valorem rate), with the State Stamp Act overrides for concessional rates among coparceners. Most States offer significant concessions for Hindu coparcener partitions and for Muslim heir partitions. Verify current notification under State exemplar."
+stamp_position: "ARTICLE 45 OF SCHEDULE I OF THE INDIAN STAMP ACT 1899 (and corresponding State Stamp Act Articles, e.g. Article 46 in Maharashtra/Gujarat/Tamil Nadu/Telangana, Article 41 in Karnataka, Article 45 in Delhi/UP/West Bengal) — Partition Deed stamp duty is computed on the value of the separated share or shares after EXCLUDING the largest share (or, if two or more shares are of equal value and not smaller than any other share, excluding one of such equal shares), subject to State Stamp Act rates, caps, and coparcener/family concessions. Verify current notification under State exemplar."
 registration_position: "COMPULSORILY REGISTRABLE under Section 17(1)(b) Registration Act 1908 (a partition affects rights and title of value ₹100 or more in the joint property). Registration before the Sub-Registrar of the area where the property is situated within FOUR MONTHS of execution under Section 23 Registration Act 1908. UN-REGISTERED Partition Deeds are receivable only as COLLATERAL EVIDENCE of severance of joint status, not for title to specific portions — Section 49 Registration Act."
-witness_requirement: "ONE witness is sufficient (Section 59 TPA + practice); TWO witnesses are routinely taken."
+witness_requirement: "No statutory two-witness attestation mandate under TPA; TWO witnesses are routinely taken for evidentiary safety and Sub-Registrar practice."
 ```
 
-## Section 7 Indian Stamp Act 1899 partition discipline (mandatory)
+## Article 45 Indian Stamp Act 1899 / State Stamp Act partition discipline (mandatory)
 
-**Section 7** prescribes that stamp duty on a partition is on the BASIS OF THE HIGHEST-SHARE-AGGREGATE. That is: identify the share allotted to the largest-share recipient; compute the ad-valorem stamp on the aggregate value of that share; the entire partition is stamped on that single highest-share basis.
+**Article 45 of Schedule I of the Indian Stamp Act 1899** (for an "Instrument of partition" as defined in Section 2(15)) — and corresponding State Stamp Act Articles — prescribes that stamp duty on a partition is computed on the **amount of the value of the separated share or shares of the property**. Per the statutory Note (N.B.) to Article 45, the **largest share remaining after the property is partitioned** (or, if there are two or more shares of equal value and not smaller than any of the other shares, one of such equal shares) is **excluded** as the base share from which the other shares are separated; duty is levied on the aggregate value of the remaining separated share(s).
 
-This is significantly less than the cumulative stamp that would be payable if each share were separately conveyed.
-
-State Stamp Acts further reduce this — Maharashtra, for instance, offers concessional rates among coparceners (verify current notification). Sub-Registrar / Stamp Authority will scrutinise; under-foot may attract Section 47A reference to the Collector.
+State Stamp Acts further modify rates, caps, and concessions — Maharashtra, for instance, offers concessional rates among coparceners (verify current notification). Sub-Registrar / Stamp Authority will scrutinise; under-valuation may attract a Collector reference (Section 47A ISA State amendments / Section 32A Maharashtra Stamp Act 1958).
 
 ## Hindu Succession Act 1956 framework
 
@@ -52,15 +50,15 @@ State Stamp Acts further reduce this — Maharashtra, for instance, offers conce
 
 - Muslim co-heirs hold property as tenants-in-common from the moment of the ancestor's death (no joint-family / no coparcener concept like Hindu)
 - Sunni vs Shia sub-schools — different inheritance schedules
-- The partition of Muslim co-heirs' property is a normal Section 7 Indian Stamp Act partition; concessional rates apply in most States
+- The partition of Muslim co-heirs' property follows the Article 45 Indian Stamp Act / applicable State Stamp Act partition regime; concessional rates may apply per State Stamp Act
 
 ## Christian / Parsi co-heir framework
 
-- Indian Succession Act 1925 framework — tenants-in-common by inheritance; partition follows normal Section 7 Indian Stamp Act regime
+- Indian Succession Act 1925 framework — tenants-in-common by inheritance; partition follows normal Article 45 Indian Stamp Act / State Stamp Act partition regime
 
 ## Common challenges to a Partition Deed (per Overseer agent)
 
-1. **Section 7 highest-share-aggregate mis-computation** — Sub-Registrar / Stamp Authority will refer to Collector under Section 47A; counter by precise computation worksheet
+1. **Article 45 / State Stamp Act separated-share mis-computation** — Sub-Registrar / Stamp Authority will refer to Collector for under-valuation if the separated shares (excluding the largest share) are undervalued; counter by precise computation worksheet
 2. **Missing coparcener (especially post-2005 daughter)** — opposing daughter / sister will challenge the partition as void; counter by full coparcener list + signature
 3. **Disguised Gift / Sale** — Sub-Registrar may allege the partition is really a Gift or Sale (where shares are wildly disproportionate to legal shares); counter by legal-share-aggregate recital + equalisation-payment recital
 4. **Self-acquired vs ancestral property** — opposing party will challenge whether the property is joint-family / ancestral or self-acquired (only joint-family / ancestral property is subject to partition); counter by origin-of-title recital
@@ -68,7 +66,7 @@ State Stamp Acts further reduce this — Maharashtra, for instance, offers conce
 
 ## Cross-reference
 
-- For partition by court decree → out of this plugin's scope (file under Order 34 CPC; use `district-court-drafting`)
+- For partition by court decree → out of this plugin's scope (file under Section 54 and Order 20 Rule 18 CPC read with Order 26 Rules 13-14 CPC; use `district-court-drafting`)
 - For Family Settlement (vs full partition) — use `settlement-deed-draft` in this plugin
 - For Release of share post-partition — use `release-deed-draft` in this plugin
 - For Will distributing post-partition self-acquired property → use `indian-contracts-drafting/will-draft`

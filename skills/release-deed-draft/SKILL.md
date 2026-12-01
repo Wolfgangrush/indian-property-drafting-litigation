@@ -1,6 +1,6 @@
 ---
 name: release-deed-draft
-description: Draft a Release Deed for relinquishment of share / right / title / interest in immovable property — typically used (a) between coparceners post-partition to formalise the released share, (b) between joint-tenants where one releases his share to another, (c) where a co-owner relinquishes his right gratuitously or for nominal consideration. Compulsorily registrable under Section 17(1)(b) Registration Act 1908. Encodes the FOR-EVER-QUITCLAIMS-AND-RELEASES conveyancing register, the distinction from Gift / Sale / Settlement, the Section 60 / 62 Indian Stamp Act 1899 release discipline (with State Stamp Act concessional rates for blood-relatives), and the common pattern of Release following a Family Settlement / Partition. Auto-fires on "draft release deed", "draft relinquishment deed", "release of share", "draft quitclaim deed", and similar trigger phrases.
+description: Draft a Release Deed for relinquishment of share / right / title / interest in immovable property — typically used (a) between coparceners post-partition to formalise the released share, (b) between joint-tenants where one releases his share to another, (c) where a co-owner relinquishes his right gratuitously or for nominal consideration. Compulsorily registrable under Section 17(1)(b) Registration Act 1908. Encodes the FOR-EVER-QUITCLAIMS-AND-RELEASES conveyancing register, the distinction from Gift / Sale / Settlement, the Schedule I Article 55 Indian Stamp Act 1899 release discipline (with State Stamp Act concessional rates for blood-relatives), and the common pattern of Release following a Family Settlement / Partition. Auto-fires on "draft release deed", "draft relinquishment deed", "release of share", "draft quitclaim deed", and similar trigger phrases.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -24,9 +24,9 @@ operative_clauses:
   - "Possession — *'The Releasor confirms that the Releasee has been / is forthwith placed in actual / constructive possession of the released share, and the Releasor henceforth has no claim, demand, or interest of any nature in respect of the said property or share.'*"
   - "Indemnity — *'The Releasor undertakes to indemnify and keep indemnified the Releasee against any claim, demand, action, suit, or proceeding from the Releasor or his / her heirs, legal representatives, or successors in respect of the released share.'*"
   - "No further claim — *'The Releasor for himself / herself and his / her heirs, legal representatives, and successors hereby waives, abandons, and gives up any and all rights, claims, and remedies in respect of the released share, and confirms that the Releasee is the absolute and uncontested owner of the said share henceforth.'*"
-stamp_position: "Article 55 / 60 of the applicable State Stamp Act Schedule — concessional rates for releases among blood-relatives (typically ₹100-₹500 nominal); ad valorem on the released share's market value where the Parties are not blood-relatives. Maharashtra: ₹200 for blood-relative release; ad valorem otherwise. Verify current notification under State exemplar."
+stamp_position: "Article 55 of Schedule I of the Indian Stamp Act 1899 / applicable State Stamp Act Schedule (Article 55 in Maharashtra, Delhi, Tamil Nadu, Gujarat, UP, Telangana; Article 54 in West Bengal; Article 51A in Karnataka) — concessional rates for releases among blood-relatives (typically ₹100-₹500 nominal); ad valorem on the released share's market value where the Parties are not blood-relatives. Maharashtra: ₹200 for blood-relative release; ad valorem otherwise. Verify current notification under State exemplar."
 registration_position: "COMPULSORILY REGISTRABLE under Section 17(1)(b) Registration Act 1908 (where the released share is of value ₹100 or more, which it will be for any meaningful Release). Registration before the Sub-Registrar of the area where the property is situated within FOUR MONTHS of execution under Section 23 Registration Act 1908."
-witness_requirement: "ONE witness is sufficient (Section 59 TPA + practice); TWO witnesses are routinely taken for evidentiary safety."
+witness_requirement: "No statutory two-witness attestation mandate under TPA (unlike Gift under Section 123 or Mortgage under Section 59); TWO witnesses are routinely taken for evidentiary safety and Sub-Registrar practice."
 ```
 
 ## Release vs Gift vs Sale — the demarcation
@@ -38,7 +38,7 @@ witness_requirement: "ONE witness is sufficient (Section 59 TPA + practice); TWO
 | Consideration | Often nominal / for natural love + affection / mutual release | Without consideration | For monetary price |
 | Stamp duty | Concessional (most States) | Ad valorem (concessional for family) | Ad valorem (full rate) |
 | Registration | Compulsory (Section 17(1)(b)) | Compulsory (Section 17(1)(a)) | Compulsory (Section 17(1)(b)) |
-| Witnesses | One sufficient | Two mandatory (Section 123 TPA) | One sufficient |
+| Witnesses | No statutory two-witness mandate (two taken) | Two mandatory (Section 123 TPA) | No statutory mandate (two taken) |
 
 The crucial distinction is the **pre-existing right**: a Release operates only between Parties who are ALREADY co-owners / coparceners / joint-tenants. If one Party has no pre-existing right, the instrument is a Gift or Sale, not a Release. The Drafter / Verifier confirms the pre-existing-right recital is supported by the title chain.
 

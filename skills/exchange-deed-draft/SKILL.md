@@ -1,6 +1,6 @@
 ---
 name: exchange-deed-draft
-description: Draft an Exchange Deed under Sections 118-121 of the Transfer of Property Act 1882, compulsorily registrable under Section 17(1)(b) of the Registration Act 1908 (where the value is ₹100 or more). Encodes the Section 118 definition (mutual transfer of ownership in one thing for ownership in another thing), the Section 119 rights and liabilities on exchange (each Party with the rights and liabilities of a Seller as to what he is giving and of a Buyer as to what he is taking), the Section 120 rights of party deprived of thing received, the Section 121 exchange of money discipline, and the dual-stamp discipline (each leg of the exchange separately stamped — both Schedule A and Schedule B properties attract ad valorem stamp under the applicable State Stamp Act). Auto-fires on "draft exchange deed", "draft property exchange", "draft mutual transfer deed", and similar trigger phrases.
+description: Draft an Exchange Deed under Sections 118-121 of the Transfer of Property Act 1882, compulsorily registrable under Section 17(1)(b) of the Registration Act 1908 (where the value is ₹100 or more). Encodes the Section 118 definition (mutual transfer of ownership in one thing for ownership in another thing), the Section 119 rights and liabilities on exchange (each Party with the rights and liabilities of a Seller as to what he is giving and of a Buyer as to what he is taking), the Section 120 rights of party deprived of thing received, the Section 121 exchange of money discipline, and the Stamp Act discipline (under Article 31 of Schedule I of the Indian Stamp Act 1899 / Article 32 in Maharashtra and corresponding State Articles, duty is assessed as a conveyance on the value of the property of greatest value; verify State Stamp Act for any counterpart duty). Auto-fires on "draft exchange deed", "draft property exchange", "draft mutual transfer deed", and similar trigger phrases.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -24,9 +24,9 @@ operative_clauses:
   - "Section 119 TPA rights — *'Each Party shall have, in respect of the property received by him, the rights of a Buyer; and in respect of the property given by him, the obligations of a Seller, under the Transfer of Property Act 1882 and any other applicable law.'*"
   - "Section 120 TPA covenant — *'Each Party warrants the marketable title to the property he transfers herein; if a Party is by reason of any defect in the other Party's title deprived of the property received by him, the deprived Party shall be entitled, at his option, to compensation in money or to the return of the property given by him.'*"
   - "Tax compliance — *'Both Parties confirm that all property taxes, municipal dues, society dues, electricity and water charges in respect of the said properties have been paid up to date.'*"
-stamp_position: "DUAL STAMP discipline — each leg of the exchange separately stamped under Article 32 (or equivalent) of the applicable State Stamp Act, ad valorem on the respective property's market value / Ready Reckoner value. A single composite stamp on the higher-valued property is NOT sufficient; the Sub-Registrar will refuse registration."
+stamp_position: "Article 31 of Schedule I of the Indian Stamp Act 1899 / Article 32 (Maharashtra, Delhi, Gujarat, Tamil Nadu, UP, Telangana) / Article 31 (West Bengal) / applicable State Stamp Act Article — ad valorem conveyance duty on the market value / Ready Reckoner value of the property of greatest value (plus nominal counterpart duty if executed in duplicate; verify State exemplar and applicable State Stamp Act)."
 registration_position: "COMPULSORILY REGISTRABLE under Section 17(1)(b) of the Registration Act 1908 where the value of the right transferred is ₹100 or more (which it will be for any meaningful Exchange Deed). Registration before the Sub-Registrar of the area where the property (or properties) are situated within FOUR MONTHS of execution. Where the two properties are in different Sub-Registrar circles, registration may be required at both circles (verify State Registration Manual)."
-witness_requirement: "ONE witness is required by Section 59 TPA + practice; TWO witnesses are routinely taken for evidentiary safety. (Note: Section 123 TPA's two-witness mandate is GIFT-specific and does not extend to Exchange.)"
+witness_requirement: "No statutory attestation mandate under Section 59 or Section 123 TPA (which govern Mortgages and Gifts respectively); TWO witnesses are routinely taken for evidentiary safety and Sub-Registrar practice."
 ```
 
 ## Section 118-121 TPA framework summary
@@ -38,7 +38,7 @@ witness_requirement: "ONE witness is required by Section 59 TPA + practice; TWO 
 
 ## Common challenges to an Exchange Deed (per Overseer agent)
 
-1. **Single stamp instead of dual stamp** — Sub-Registrar will refuse registration; the dual-stamp discipline must be respected
+1. **Under-valuation on lower-valued property** — stamping on the lesser property instead of the property of greatest value under Article 31 ISA 1899 / State equivalent will result in impounding or refusal (verify State Stamp Act and counterpart duty if executed in duplicate)
 2. **Disguised Sale Deed** — opposing party will allege the transaction is really a Sale (where there is significant value imbalance with cash equalisation); counter by equality-of-value or fair-cash-equalisation recital
 3. **Defect in title of one leg** — opposing party will invoke Section 120 TPA to seek return / compensation; counter by clean title-chain on both legs
 4. **Possession of one leg not exchanged** — opposing party will allege incomplete transfer; counter by simultaneous-possession-exchange clause

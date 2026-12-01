@@ -22,7 +22,7 @@ This plugin contains the following categories of content, and **only** the follo
 
 (e) **Generic placeholders** — every variable in every template is a placeholder (`[Donor]`, `[Donee]`, `[Settlor]`, `[Trustee]`, `[Beneficiary]`, `[Wakif]`, `[Mutawalli]`, `[Mortgagor]`, `[Mortgagee]`, `[Releasor]`, `[Releasee]`, `[Co-owner-1]`, `[Co-owner-2]`, `[Schedule of Property]`, `[Consideration]`, `[Ready Reckoner Value]`, `[Sub-Registrar Office]`, `[Survey No.]`, `[Municipal No.]`, `[Mutation Entry No.]`). No placeholder is filled with any specific transaction, party, consideration figure, property description, registration number, or identifying information.
 
-(f) **Anti-hallucination and privacy-firewall workflow** — six agents (Reader, Format, Drafter, Verifier, Refiner, Overseer) that operate on a deal folder supplied by the user. The plugin itself contains no deal folder. The Reader substitutes every party name, every property description, every consideration figure, every Survey / Municipal number, and every Sub-Registrar registration reference with placeholders before downstream AI processing.
+(f) **Anti-hallucination and drafting workflow** — six agents (Reader, Format, Drafter, Verifier, Refiner, Overseer) that operate on a deal folder supplied by the user. The plugin itself contains no deal folder. The Reader may record `[Placeholder]` labels in `deed-facts.md` as a drafting aid (NOT a privacy control — loaded deal documents are sent to the AI model you use, Claude or Gemini; remove or mask client identifiers beforehand, optionally via `pseudonymisation-gateway` by hand, if confidentiality requires it).
 
 ---
 
@@ -42,7 +42,7 @@ This plugin does **not** contain any of the following, and has never contained a
 
 (f) **No client list, no chamber list, no associate list, no opposing-counsel list, no Sub-Registrar-specific intelligence, no Charity-Commissioner-specific intelligence.**
 
-(g) **No tracking, no telemetry, no analytics, no opt-in error reporting, no login, no account, no cloud sync.** The plugin runs entirely on the user's machine. The author receives no information about who installs the plugin, who uses it, on what transactions, with what consideration, with what outcomes.
+(g) **No tracking, no telemetry, no analytics, no opt-in error reporting, no login, no account, no cloud sync operated by the author.** The plugin files reside on the user's machine while loaded deal documents are sent to the user's configured AI model (Claude or Gemini). The author receives no information about who installs the plugin, who uses it, on what transactions, with what consideration, with what outcomes.
 
 ---
 

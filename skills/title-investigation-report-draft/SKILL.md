@@ -78,7 +78,7 @@ Searches conducted:
 - High Court website — for pending / disposed proceedings + writ petitions involving the property / vendor
 - NCLT website — for CIRP / liquidation orders against the vendor (corporate)
 - DRT website — for debt-recovery orders / SARFAESI attachments
-- Section 173 attachment register at the Sub-Registrar
+- Sub-Registrar Book No. 1 / attachment orders filed under Section 89 of the Registration Act 1908 (as amended by applicable State provisions)
 - CIBIL / credit-bureau searches (where the vendor's financial standing is relevant)
 
 ## Statutory dues clearance
@@ -140,7 +140,7 @@ It is signed by the Reporting Advocate and delivered to the Instructing Client a
 
 ## Common challenges / issues per Overseer agent
 
-1. **Insufficient title chain** — chain less than 13 years OR missing mother-deed link → risk flag
+1. **Insufficient title chain** — chain less than 30 years OR missing mother-deed link → risk flag (with 13–30 years EC period checked per transaction risk)
 2. **EC period inadequate** — less than 13-30 years covered → risk flag
 3. **Lis pendens not searched** — counter by explicit search confirmation
 4. **RERA non-compliance** — for projects under construction → critical risk flag

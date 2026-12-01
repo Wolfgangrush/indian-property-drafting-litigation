@@ -7,13 +7,13 @@ which produces narrow stacking columns (the v0.2.0 Index-table defect).
 This script opens the rendered .docx, walks every table, and applies the
 column-width profile that matches the table's column count:
 
-  5 columns  → Sr.No | Annx | Particulars   | Date | Pgs    → 8% / 8% / 60% / 14% / 10%
-  4 columns  → Sr.No |      | Particulars   | Date         → 10% / 10% / 65% / 15%
-  3 columns  → Sr.No | Particulars | Date                  → 10% / 75% / 15%
-  2 columns  → Dates | Events                              → 18% / 82%
+  5 columns  → Sr.No | Date | Particulars | Regn. Ref | Value/Remarks → 8% / 16% / 36% / 22% / 18%
+  4 columns  → Sr.No | Particulars | Date/Regn | Parties/Remarks    → 8% / 42% / 22% / 28%
+  3 columns  → Sr.No | Description | Value/Date/Remarks             → 10% / 65% / 25%
+  2 columns  → Field / Party | Details / Description                → 30% / 70%
 
-Also locks first-row bold + centered + vertically-centered cells across all
-tables. Run as the final step of the Drafter's pandoc conversion.
+Also locks first-row bold + centered + vertically-centered cells (12pt default)
+across all tables. Run as the final step of the Drafter's pandoc conversion.
 
 Usage:
     python3 fix_docx_tables.py <input.docx> [<output.docx>]
@@ -30,15 +30,16 @@ from docx.enum.table import WD_ALIGN_VERTICAL
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-# A4 usable width = 21cm - 4cm left - 2.5cm right = 14.5cm
-USABLE_WIDTH_CM = 14.5
+# A4 usable width = 21.0cm - 2.5cm left - 2.5cm right = 16.0cm (matches build_reference_docx.py)
+USABLE_WIDTH_CM = 16.0
+DEFAULT_HEADER_FONT_PT = 12
 
 # Column-width profiles (proportions sum to 100)
 PROFILES = {
-    5: [8, 8, 60, 14, 10],         # Sr.No | Annx | Particulars | Date | Pgs
-    4: [10, 10, 65, 15],           # Sr.No | Annx | Particulars | Date
-    3: [10, 75, 15],               # Sr.No | Particulars | Date
-    2: [18, 82],                   # Dates | Events
+    5: [8, 16, 36, 22, 18],        # Sr.No | Date | Particulars | Regn. Ref | Value / Remarks
+    4: [8, 42, 22, 28],            # Sr.No | Particulars | Date / Regn | Parties / Remarks
+    3: [10, 65, 25],               # Sr.No | Description | Value / Date / Remarks
+    2: [30, 70],                   # Field / Party | Details / Description
     1: [100],
 }
 
@@ -91,7 +92,7 @@ def lock_header_row(table):
                 if not run.font.name:
                     run.font.name = "Times New Roman"
                 if not run.font.size:
-                    run.font.size = Pt(14)
+                    run.font.size = Pt(DEFAULT_HEADER_FONT_PT)
 
 
 def lock_all_cells(table):
@@ -105,6 +106,8 @@ def lock_all_cells(table):
 
 def fix_table(table):
     n_cols = len(table.columns)
+    if n_cols == 0:
+        return
     if n_cols not in PROFILES:
         # Unknown column count — apply uniform widths
         widths_pct = [100 / n_cols] * n_cols

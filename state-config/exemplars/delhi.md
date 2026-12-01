@@ -9,13 +9,13 @@
 |---|---|---|
 | Gift Deed (to blood-relative — spouse, lineal asc/desc, sibling) | 34 | 4% of market value (concessional; verify Delhi-specific amendment) |
 | Gift Deed (non-relative) | 34 | 6% of market value (same as Sale) |
-| Exchange Deed | 32 | Higher leg at Sale rate; dual stamp |
+| Exchange Deed | 32 | Property of greatest value at Sale rate (verify counterpart duty if executed in duplicate) |
 | Release Deed (blood-relative) | 55 | ₹100 - ₹500 nominal |
 | Release Deed (non-relative) | 55 | Same as Sale |
 | Private Trust Deed | 64 | Linked to corpus |
 | Wakf Deed | 65 | Concessional |
 | Easement Deed | 5 | Nominal |
-| Partition Deed | 45 (Section 7 ISA) | Concessional among coparceners |
+| Partition Deed | 45 (separated share(s) excluding largest share) | Concessional among coparceners |
 | Family Settlement Deed | 58 | Nominal (₹500 - ₹1,000 typical) |
 | Mortgage Deed (registered) | 40 | Ad valorem on secured amount (0.5% - 4%) |
 | Equitable Mortgage Memorandum | 6 | Lower rate |

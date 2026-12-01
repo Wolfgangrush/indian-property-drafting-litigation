@@ -9,13 +9,13 @@
 |---|---|---|
 | Gift Deed (blood-relative) | 33 | ₹1,000 - ₹5,000 nominal (concessional) |
 | Gift Deed (non-relative) | 33 | Same as Sale (typically 6%) |
-| Exchange Deed | 31 | Higher leg at Sale rate; dual stamp |
+| Exchange Deed | 31 | Property of greatest value at Sale rate (verify counterpart duty if executed in duplicate) |
 | Release Deed (blood-relative) | 54 | Nominal |
 | Release Deed (non-relative) | 54 | Same as Sale |
 | Private Trust Deed | 63 | Linked to corpus value |
 | Wakf Deed | 64 | Concessional |
 | Easement Deed | 5 | Nominal |
-| Partition Deed | 45 (Section 7 ISA) | Concessional among coparceners |
+| Partition Deed | 45 (separated share(s) excluding largest share) | Concessional among coparceners |
 | Family Settlement Deed | 57 | Nominal |
 | Mortgage Deed (registered) | 39 | Ad valorem on secured amount |
 | Equitable Mortgage Memorandum | 6 | Lower rate |
@@ -35,7 +35,7 @@
 - **Flats in CHS:** West Bengal Co-operative Societies Act 2006
 
 ## Dayabhaga school
-- West Bengal historically follows the Dayabhaga school of Hindu Mitakshara law — different inheritance and coparcener framework
+- West Bengal historically follows the Dayabhaga school of Hindu law (distinct from Mitakshara law) — different inheritance and coparcener framework
 - Father is the absolute owner during his lifetime; coparcenership arises only on father's death
 - Post-2005 Hindu Succession (Amendment) Act 2005 applies as in other States
 

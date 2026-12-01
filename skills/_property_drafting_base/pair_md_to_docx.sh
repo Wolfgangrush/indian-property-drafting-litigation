@@ -47,6 +47,22 @@ if [ ! -f "$INPUT_MD" ]; then
     exit 2
 fi
 
+if ! command -v pandoc >/dev/null 2>&1; then
+    echo "ERROR: pandoc is required but not installed. Install pandoc (e.g., 'brew install pandoc' or 'apt-get install pandoc')." >&2
+    exit 3
+fi
+
+if [ -f "$SCRIPT_DIR/fix_docx_tables.py" ]; then
+    if ! command -v python3 >/dev/null 2>&1; then
+        echo "ERROR: python3 is required for fix_docx_tables.py." >&2
+        exit 3
+    fi
+    if ! python3 -c "import docx" >/dev/null 2>&1; then
+        echo "ERROR: python-docx is required. Install dependencies via 'pip install -r requirements.txt' (or 'pip install python-docx')." >&2
+        exit 3
+    fi
+fi
+
 # Step 1 — pandoc → .docx with locked Word styles
 pandoc "$INPUT_MD" -o "$OUTPUT_DOCX" \
     --reference-doc="$REF_DOCX" \

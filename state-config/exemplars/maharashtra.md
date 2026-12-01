@@ -10,14 +10,14 @@
 |---|---|---|
 | Gift Deed (to blood-relative — spouse, lineal ascendant/descendant, sibling) | 34 | ₹200 / 1% / 2% of market value (concessional — verify current) |
 | Gift Deed (to non-blood-relative) | 34 | Same as Sale (typically 5%) |
-| Exchange Deed | 32 | Higher of the two properties at Sale rate (typically 5%); each leg separately stamped |
+| Exchange Deed | 32 | Property of greatest value at Conveyance/Sale rate (typically 5%; verify State Stamp Act for counterpart duty if executed in duplicate) |
 | Release Deed (blood-relative releasor/releasee) | 55 | ₹200 |
 | Release Deed (non-relative) | 55 | Same as Sale (typically 5%) |
 | Private Trust Deed | 64 | Linked to trust corpus value |
 | Wakf Deed (religious / charitable) | 65 | Concessional (verify); typically nominal |
 | Wakf-alal-Aulad | 65 | Linked to corpus value |
 | Easement Deed | 5(a) | Nominal (Agreement rate, typically ₹100-₹500) |
-| Partition Deed (Section 7 ISA highest-share aggregate) | 46 | Concessional among coparceners (verify); typically lower than separate Sale |
+| Partition Deed (separated share(s) excluding largest share) | 46 | Concessional among coparceners (verify); typically lower than separate Sale |
 | Family Settlement Deed (Kale-framework) | 58 | ₹200 - ₹500 (significantly concessional) |
 | Mortgage Deed (registered) | 40 | Ad valorem on secured amount (typically 0.5% - 5% depending on Mortgagee type) |
 | Equitable Mortgage Memorandum | 6 | Ad valorem on secured amount at LOWER rate than Article 40 |
@@ -32,7 +32,7 @@
 ## Sub-Registrar circles
 - Mumbai City — Sub-Registrar circles 1 to 24+
 - Mumbai Suburban — separate circles
-- [bench city] — Sub-Registrar circles 1 to 8+
+- Chhatrapati Sambhajinagar (Aurangabad) / Thane — Sub-Registrar circles
 - Pune — Sub-Registrar circles 1 to 20+
 - Other district headquarters and tehsil locations
 
@@ -44,8 +44,8 @@
 ## Suraj Lamp discipline notification status
 - Maharashtra has strictly enforced Suraj Lamp; GPA-Sale rejected at Sub-Registrar; further reinforced by State Stamp Department circulars
 
-## Section 47A reference framework
-- Sub-Registrar refers under-valuation to the Collector under Section 47A Indian Stamp Act 1899 + Section 32A Registration Act 1908; Collector determines true market value
+## Section 32A reference framework
+- Registering Officer / Sub-Registrar refers under-valuation to the Collector under Section 32A of the Maharashtra Stamp Act 1958 (analogous to Section 47A in States adopting Indian Stamp Act 1899 State amendments); Collector determines true market value
 
 ## Maharashtra-specific overlays
 - **Maharashtra Apartment Ownership Act 1970** — for flats; declaration of apartment ownership requires registration

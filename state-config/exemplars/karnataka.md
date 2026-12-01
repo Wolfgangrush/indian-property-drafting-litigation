@@ -9,13 +9,13 @@
 |---|---|---|
 | Gift Deed (blood-relative) | 28 | ₹1,000 - ₹5,000 nominal (concessional) |
 | Gift Deed (non-relative) | 28 | Same as Sale (typically 5%) |
-| Exchange Deed | 23 | Higher of two at Sale rate; dual stamp |
+| Exchange Deed | 23 (verify Article 26 Karnataka Stamp Act) | Property of greatest value at Sale rate (verify counterpart duty if executed in duplicate) |
 | Release Deed (blood-relative) | 51A | ₹500 - ₹1,000 |
 | Release Deed (non-relative) | 51A | Same as Sale (typically 5%) |
 | Private Trust Deed | 47 | Linked to corpus value |
 | Wakf Deed | (linked to religious-charitable provisions) | Concessional |
 | Easement Deed | 5 | Nominal |
-| Partition Deed | 41 (Section 7 ISA framework adopted) | Concessional among coparceners |
+| Partition Deed | 41 (separated share(s) excluding largest share) | Concessional among coparceners |
 | Family Settlement Deed | 41-A | ₹1,000 - ₹5,000 (concessional) |
 | Mortgage Deed (registered) | 34 | Ad valorem on secured amount |
 | Equitable Mortgage Memorandum | 6 | Ad valorem at lower rate |

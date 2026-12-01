@@ -12,7 +12,7 @@
 indian-property-drafting/
 ├── .claude-plugin/                  ← Claude plugin manifest (unchanged)
 ├── agents/                          ← Canonical 6-agent specs (unchanged · single source of truth)
-├── skills/ (conveyancing instrument templates)                   ← case-type templates (unchanged)
+├── skills/                          ← conveyancing instrument templates (unchanged)
 ├── .gemini/                         ← NEW
 │   └── commands/
 │       ├── reader.toml · format.toml · drafter.toml
@@ -48,13 +48,13 @@ echo 'export GEMINI_API_KEY="paste-your-key-here"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
-### Step 3 — Prepare your case folder
+### Step 3 — Prepare your deal folder
 
 ```
-<case-folder>/
-├── state-config.md           ← advocate-supplied (required)
+<deal-folder>/
+├── deed-config.md                   ← advocate-supplied (required)
 ├── laws/                            ← put required statute PDFs here
-└── <documents>.pdf                  ← case documents
+└── <documents>.pdf                  ← deal documents
 ```
 
 ### Step 4 — Launch Gemini CLI from the plugin folder
@@ -72,30 +72,32 @@ Gemini auto-loads `GEMINI.md` + all 7 slash commands.
 
 | Command | Stage | Output |
 |---|---|---|
-| `/reader <folder>` | 1 | `case-facts.md` |
-| `/format <folder>` | 2 | `format-shell.md` |
-| `/drafter <folder>` | 3 | `draft-v1.docx` |
-| `/verifier <folder>` | 4 | `verification-report.md` |
-| `/refiner <folder>` | 5 | `draft-v2.docx` |
-| `/overseer <folder>` | 6 | `opposing-notes.md` + `final-draft.docx` |
+| `/reader <folder>` | 1 | `deed-facts.md` (+ `.docx`) |
+| `/format <folder>` | 2 | `format-shell.md` (+ `.docx`) |
+| `/drafter <folder>` | 3 | `draft-v1.md` + `draft-v1.docx` |
+| `/verifier <folder>` | 4 | `verification-report.md` (+ `.docx`) |
+| `/refiner <folder>` | 5 | `draft-v2.md` + `draft-v2.docx` |
+| `/overseer <folder>` | 6 | `opposing-notes.md` + `final-draft.md` (+ `.docx`) |
 | `/pipeline <folder>` | all | runs 6 sequentially |
 
 ---
 
 ## Privacy
 
-- ✅ **Gemini paid tier** → templates, study, public-record / consented matters
-- ✅ **Local Ollama** (via parent `ailawfirm-india` CLI) → real client matters under BCI Rule 17
+- The case documents you load are sent to the AI model you use (Gemini or Claude), and the model sees real names, numbers, and figures.
+- `[Placeholder]` labels in `deed-facts.md` are a drafting aid, **NOT** a privacy control.
+- If confidentiality requires it, remove or mask client identifiers before loading documents — you can use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository by hand as an optional manual step.
+- ✅ **Gemini paid tier** → templates, study, public-record / consented / pre-masked matters
 - ❌ **Gemini free tier** → never for client work
-- ❌ **Any cloud LLM** for client data without consent + DPA → breach of BCI Rule 17 + Advocates Act §35
+- ❌ **Any cloud LLM** for unmasked client data without consent + DPA → breach of BCI Rule 17 + Advocates Act §35
 
 ---
 
-## Forum support
+## Instrument support
 
-**Forum:** Transactional / conveyancing — no forum (Stamp Act schedule and Registration State parametrised via state-config)
+**Scope:** Transactional / conveyancing — Stamp Act schedule and Registration State parametrised via `deed-config.md` and `state-config/exemplars/`.
 
-**Case types covered:** Sale Deed · Gift Deed · Mortgage Deed (English / Equitable / Anomalous) · Lease Deed · Partition Deed · Settlement Deed · Will (Hindu / Christian / Muslim / Parsi) · Power of Attorney · Relinquishment Deed · Family Arrangement · Exchange Deed · Trust Deed
+**Instrument types covered:** Gift Deed (`gift-deed-draft`) · Exchange Deed (`exchange-deed-draft`) · Release Deed (`release-deed-draft`) · Private Trust Deed (`private-trust-deed-draft`) · Wakf Deed (`wakf-deed-draft`) · Easement Deed (`easement-deed-draft`) · Partition Deed (`partition-deed-draft`) · Family Settlement Deed (`settlement-deed-draft`) · Mortgage Deed (`mortgage-deed-draft`) · Title Investigation Report (`title-investigation-report-draft`)
 
 ---
 

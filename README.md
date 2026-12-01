@@ -24,21 +24,21 @@
 >
 > This software generates assistive drafts and suggestions only. Every legal claim, citation, statute reference, procedural step, deadline calculation, and ground of relief must be independently verified by a qualified human practitioner before filing, advising a client, or relying on the output. The publisher accepts no liability for outputs used without verification.
 
-> 🛡️ **Privacy primitive — Reader agent invokes the gateway:** This drafting plugin's **Reader agent** (the first agent in the 6-agent pipeline) calls [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) (MIT · wolfgang_rush) on the user's case folder BEFORE any cloud-LLM call. Real client names · government IDs · case numbers · phone numbers · currency amounts are replaced with placeholders (`[PERSON_1]` · `[AADHAAR_1]` · `[CASE_NO_1]` · etc.) in a session-scoped in-memory token map that never touches disk. Downstream agents (Format · Drafter · Verifier · Refiner) work entirely on the sanitized text. The **Overseer agent** (the final agent) calls `desanitize()` to restore real values in the final pleading before it reaches the file system. Cloud LLM vendors never see your client's real PII.
+> ⚠️ **Confidentiality & AI processing notice — read before loading client files:** This plugin does **not** automatically pseudonymise documents, invoke `pseudonymisation-gateway`, or run any local-only re-substitution script. The deal documents you load are sent to the AI model you use (Claude or Gemini), and the model sees real names, numbers, and figures. Any `[Placeholder]` labels in `deed-facts.md` are a **drafting aid, NOT a privacy control** (`deed-facts.md` is read by downstream agents). If confidentiality requires it, remove or mask client identifiers before loading documents into your deal folder — you can use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository by hand as an optional manual step.
 
 
 ## 🚀 Install — wolfgang_rush marketplace
 
-This plugin is part of the [wolfgang_rush plugin family](https://github.com/Wolfgangrush/wolfgang-rush-marketplace) — 14 Indian-court drafting plugins distributed via one Claude Code marketplace.
+This plugin is part of the [wolfgang_rush plugin family](https://github.com/Wolfgangrush/wolfgang-rush-marketplace) — 13 Indian legal-drafting plugins distributed via one Claude Code marketplace.
 
-**Via Claude Code (CLI) — recommended for the plugin family:**
+**Via Claude Code (CLI) — primary supported environment:**
 
 ```bash
 /plugin marketplace add Wolfgangrush/wolfgang-rush-marketplace
 /plugin install indian-property-drafting@wolfgang-rush
 ```
 
-**Via Claude Desktop:** see the [Installation](#installation) section below for the `.zip` upload flow.
+**Manual install / prerequisites (`pandoc` + `python-docx`):** see the [Installation](#installation) section below.
 
 ---
 
@@ -49,12 +49,12 @@ This plugin is part of the [wolfgang_rush plugin family](https://github.com/Wolf
 1. [What this plugin does](#what-this-plugin-does)
 2. [Instrument-type skills (full inventory with statutory authority)](#instrument-type-skills-full-inventory-with-statutory-authority)
 3. [The 6-agent drafting pipeline (what each agent does)](#the-6-agent-drafting-pipeline)
-4. [Installation](#installation) — Claude Desktop application
+4. [Installation](#installation) — Claude Code CLI + prerequisites
 5. [Your first deed — step-by-step walkthrough](#your-first-deed--step-by-step-walkthrough)
 6. [The `deed-config.md` file](#the-deed-configmd-file)
 7. [State coverage and the `state-config/exemplars` layer](#state-coverage-and-the-state-configexemplars-layer)
 8. [Built-in compliance disciplines](#built-in-compliance-disciplines)
-9. [Privacy firewall — extra discipline for property content](#privacy-firewall--extra-discipline-for-property-content)
+9. [Confidentiality and placeholder labels](#confidentiality-and-placeholder-labels)
 10. [Why MIT License](#why-mit-license)
 11. [Sibling plugins](#sibling-plugins)
 12. [Why this exists](#why-this-exists)
@@ -70,16 +70,16 @@ This plugin is part of the [wolfgang_rush plugin family](https://github.com/Wolf
 
 ## What this plugin does
 
-This plugin lets an Indian advocate, sitting inside the Claude Desktop application, point at a deal folder on disk and obtain a complete property / conveyancing / estate instrument in `.docx` form — Title, Parties, Recitals with title-chain narrative, Operative Clauses (instrument-type-specific), Schedule of Property, Encumbrance / Title warranties, Stamping note, Registration note, Witnesses, Signatures — formatted in the State Stamp Act + Ready Reckoner regime, sourced from a `deed-config.md` file the user places in the deal folder and a `state-config/exemplars/<state>.md` exemplar.
+This plugin lets an Indian advocate, using Claude Code CLI, point at a deal folder on disk and obtain a complete property / conveyancing / estate instrument in `.docx` form — Title, Parties, Recitals with title-chain narrative, Operative Clauses (instrument-type-specific), Schedule of Property, Encumbrance / Title warranties, Stamping note, Registration note, Witnesses, Signatures — formatted in the State Stamp Act + Ready Reckoner regime, sourced from a `deed-config.md` file the user places in the deal folder and a `state-config/exemplars/<state>.md` exemplar.
 
 The pipeline is six agents running in sequence:
 
-1. **Reader** — extracts deed-facts (parties, title chain, Schedule of Property, encumbrance, consideration, personal-law overlay) from the deal folder with a per-document audit log, and applies the **property-specific privacy firewall** (every party name, PAN/Aadhaar, Survey/Municipal No., Sub-Registrar reference, consideration figure, Ready Reckoner value, mutation entry, and family-tree name substituted with structural placeholders before downstream AI processing).
+1. **Reader** — extracts deed-facts (parties, title chain, Schedule of Property, encumbrance, consideration, personal-law overlay) from the deal folder with a per-document audit log, and optionally records structural `[Placeholder]` labels in `deed-facts.md` as a drafting aid (NOT a privacy control — the AI model sees the real document contents loaded into the deal folder).
 2. **Format** — loads the instrument-type skill template, reads `deed-config.md` and the relevant State exemplar, and pre-substitutes State Stamp Act + applicable Article + Ready Reckoner / Market Value formula + Sub-Registrar circle + registration-fee schedule + personal-law overlay + mutation-route framework into a `format-shell.md`.
 3. **Drafter** — writes the actual deed: Title + Parties + Recitals with title-chain + Operative Clauses (instrument-type-specific) + Schedule of Property + Encumbrance / Title warranties + Stamping note + Registration note + Witnesses + Signatures, in the formal Indian conveyancing register.
-4. **Verifier** — anti-hallucination firewall **plus** Section 17 Registration Act compulsory-registration check **plus** Section 122-129 TPA gift-essentials **plus** *Suraj Lamp* (2012) GPA-sale-forbidden check **plus** Section 53A TPA agreement-to-sell discipline **plus** State Stamp Act schedule cross-foot **plus** Ready Reckoner cross-foot **plus** personal-law overlay check (Hindu coparcener post-2005 / Mussalman Shariat / Christian-Parsi ISA) **plus** Section 7 Indian Stamp Act partition discipline **plus** *Kale* family-settlement framework **plus** Indian Trusts Act three-certainties **plus** Wakf Act 1995 wakf-essentials + Section 36 registration **plus** Section 60 TPA mortgage-redemption discipline **plus** title-chain back to 30 years.
-5. **Refiner** — applies Verifier flags, polishes language to formal Indian conveyancing register (*"THIS DEED WITNESSETH"*, *"TO HAVE AND TO HOLD"*, *"FOR EVER QUITCLAIMS AND RELEASES"*), enforces internal numbering and Schedule cross-reference consistency, strips AI-style markers, and re-substitutes real party names, real Survey numbers, real Sub-Registrar references, and real consideration figures into the final `.docx` (strictly on the user's local machine).
-6. **Overseer** — reads the polished draft with an opposing-party / opposing-counsel lens (aggrieved family heir / creditor / mortgagee / Sub-Registrar refusing registration / Stamp Authority under-valuation challenge). Flags attackable Gift acceptance gaps, Trust certainty defects, Wakf perpetuity-in-purpose defects, Partition share-of-aggregate mis-foot, Settlement *Kale*-framework gap, Mortgage clog-on-redemption, easement quasi-easement-on-severance miscoupling, title-chain breaks, encumbrance non-disclosure, and Stamp Act under-valuation.
+4. **Verifier** — anti-hallucination check **plus** Section 17 Registration Act compulsory-registration check **plus** Section 122-129 TPA gift-essentials **plus** *Suraj Lamp* (2012) GPA-sale-forbidden check **plus** Section 53A TPA agreement-to-sell discipline **plus** State Stamp Act schedule cross-foot **plus** Ready Reckoner cross-foot **plus** personal-law overlay check (Hindu coparcener post-2005 / Mussalman Shariat / Christian-Parsi ISA) **plus** Article 45 Indian Stamp Act / State Stamp Act partition discipline **plus** *Kale* family-settlement framework **plus** Indian Trusts Act three-certainties **plus** Wakf Act 1995 wakf-essentials + Section 36 registration **plus** Section 60 TPA mortgage-redemption discipline **plus** title-chain back to 30 years.
+5. **Refiner** — applies Verifier flags, polishes language to formal Indian conveyancing register (*"THIS DEED WITNESSETH"*, *"TO HAVE AND TO HOLD"*, *"FOR EVER QUITCLAIMS AND RELEASES"*), enforces internal numbering and Schedule cross-reference consistency, strips AI-style markers, and replaces any remaining `[Placeholder]` labels with the values recorded in `deed-facts.md` during the LLM pass before rendering `draft-v2.docx`.
+6. **Overseer** — reads `draft-v2.md` with an opposing-party / opposing-counsel lens (aggrieved family heir / creditor / mortgagee / Sub-Registrar refusing registration / Stamp Authority under-valuation challenge). Flags attackable Gift acceptance gaps, Trust certainty defects, Wakf perpetuity-in-purpose defects, Partition separated-share mis-foot, Settlement *Kale*-framework gap, Mortgage clog-on-redemption, easement quasi-easement-on-severance miscoupling, title-chain breaks, encumbrance non-disclosure, and Stamp Act under-valuation, writing `opposing-notes.md`, `final-draft.md`, and their paired `.docx` files.
 
 The output is what an advocate would put before the Sub-Registrar for registration — **not a template. Not a checklist. A deed** — ready for the advocate's review, professional verification, signature, stamping, and registration.
 
@@ -95,7 +95,7 @@ The plugin ships with ten instrument-type skills, each covering a distinct prope
 
 ### 2. `exchange-deed-draft`
 
-**Statutory authority:** TPA 1882 Sections 118-121 + Registration Act 1908 Section 17(1)(b) + Indian Stamp Act Article 32 + **dual-stamp discipline** (each leg separately stamped). **Use case:** mutual transfer of property between Parties (barter of immovable properties; cash equalisation optional). **Output:** complete Exchange Deed with mutual-transfer clauses, equality-of-value / cash-equalisation recital, Section 119 TPA mutual rights/liabilities, Section 120 TPA defect-deprivation remedy.
+**Statutory authority:** TPA 1882 Sections 118-121 + Registration Act 1908 Section 17(1)(b) + Indian Stamp Act 1899 Article 31 (Article 32 in Maharashtra and corresponding State Articles) + **greatest-value property stamp discipline** (duty assessed on the property of greatest value; verify counterpart duty if executed in duplicate). **Use case:** mutual transfer of property between Parties (barter of immovable properties; cash equalisation optional). **Output:** complete Exchange Deed with mutual-transfer clauses, equality-of-value / cash-equalisation recital, Section 119 TPA mutual rights/liabilities, Section 120 TPA defect-deprivation remedy.
 
 ### 3. `release-deed-draft`
 
@@ -107,15 +107,15 @@ The plugin ships with ten instrument-type skills, each covering a distinct prope
 
 ### 5. `wakf-deed-draft`
 
-**Statutory authority:** Wakf Act 1995 (Section 3(r) definition + Section 36 registration + Sections 51-52 alienation restrictions + Section 83 Wakf Tribunal) + Mussalman Wakf Validating Act 1913 (validates wakf-alal-aulad) + Mussalman Personal Law (Shariat) Application Act 1937 + *Mahomed Mohsin v. Sahib Bakar* (perpetuity-in-ultimate-purpose). **Use case:** Wakif's permanent dedication of property to Almighty Allah for religious/pious/charitable/family purposes. **Output:** complete Wakf Deed (Wakf-bil-Mall / Wakf-bil-Wasiyat / Wakf-alal-Aulad) with mandatory perpetuity-in-ultimate-purpose clause, mutawalli appointment + succession, State Wakf Board registration undertaking, Sunni/Shia sub-school nuances.
+**Statutory authority:** Wakf Act 1995 (Section 3(r) definition + Section 36 registration + Sections 51-52 alienation restrictions + Section 83 Wakf Tribunal) + Mussalman Wakf Validating Act 1913 (validates wakf-alal-aulad) + Mussalman Personal Law (Shariat) Application Act 1937 (perpetuity-in-ultimate-purpose codified in Section 3(r) Wakf Act 1995). **Use case:** Wakif's permanent dedication of property to Almighty Allah for religious/pious/charitable/family purposes. **Output:** complete Wakf Deed (Wakf-bil-Mall / Wakf-bil-Wasiyat / Wakf-alal-Aulad) with mandatory perpetuity-in-ultimate-purpose clause, mutawalli appointment + succession, State Wakf Board registration undertaking, Sunni/Shia sub-school nuances.
 
 ### 6. `easement-deed-draft`
 
-**Statutory authority:** Indian Easements Act 1882 — Section 4 definition + Section 5 classifications + Sections 7-12 acquisition + Section 13 quasi-easement upon severance + Section 15 prescription (20 years) + Section 35 extinguishment + Section 52 easement-vs-licence distinction. **Use case:** Servient Owner grants easement (right of way / light and air / water / support / drainage) to Dominant Owner. **Output:** complete Easement Deed with dominant + servient tenement identification, easement nature with classifications, manner of enjoyment, servient owner obligations, disturbance + remedy clauses.
+**Statutory authority:** Indian Easements Act 1882 — Section 4 definition + Section 5 classifications + Sections 7-12 acquisition + Section 13 quasi-easement upon severance + Section 15 prescription (20 years) + Section 35 injunction / Sections 37-47 extinguishment + Section 52 easement-vs-licence distinction. **Use case:** Servient Owner grants easement (right of way / light and air / water / support / drainage) to Dominant Owner. **Output:** complete Easement Deed with dominant + servient tenement identification, easement nature with classifications, manner of enjoyment, servient owner obligations, disturbance + remedy clauses.
 
 ### 7. `partition-deed-draft`
 
-**Statutory authority:** TPA 1882 + Hindu Succession Act 1956 (Sections 6, 8 + post-2005 daughter-coparcener amendment + *Vineeta Sharma v. Rakesh Sharma* (2020) 9 SCC 1) + Mussalman Personal Law (Shariat) Application Act 1937 + Indian Succession Act 1925 + **Section 7 Indian Stamp Act 1899** (highest-share-aggregate-rate basis) + State Stamp Act concessions for coparceners. **Use case:** private partition between coparceners / co-owners outside court (distinct from a partition suit under Order 34 CPC). **Output:** complete Partition Deed with joint-ownership recital, pre-partition shares, intent-to-partition, metes-and-bounds allotment to each Party, equality-adjustment cash recital, extinguishment of joint rights.
+**Statutory authority:** TPA 1882 + Hindu Succession Act 1956 (Sections 6, 8 + post-2005 daughter-coparcener amendment + *Vineeta Sharma v. Rakesh Sharma* (2020) 9 SCC 1) + Mussalman Personal Law (Shariat) Application Act 1937 + Indian Succession Act 1925 + **Article 45 Indian Stamp Act 1899 / applicable State Stamp Act Article** (value of the separated share or shares after excluding the largest share) + State Stamp Act concessions for coparceners. **Use case:** private partition between coparceners / co-owners outside court (distinct from a partition suit under Section 54 and Order 20 Rule 18 CPC read with Order 26 Rules 13-14 CPC). **Output:** complete Partition Deed with joint-ownership recital, pre-partition shares, intent-to-partition, metes-and-bounds allotment to each Party, equality-adjustment cash recital, extinguishment of joint rights.
 
 ### 8. `settlement-deed-draft`
 
@@ -123,7 +123,7 @@ The plugin ships with ten instrument-type skills, each covering a distinct prope
 
 ### 9. `mortgage-deed-draft`
 
-**Statutory authority:** TPA 1882 Section 58 (six mortgage types — simple / conditional sale / usufructuary / English / equitable by deposit of title deeds / anomalous) + Section 59 (mode of execution: registered + two witnesses for non-equitable) + Section 60 (right of redemption — *Murarilal v. Devkaran* no-clog discipline) + Section 67 (foreclosure / sale) + Indian Stamp Act Article 40 (ad valorem on secured amount) / Article 6 (equitable mortgage memorandum, lower rate). **Use case:** Mortgagor creates registered mortgage to secure debt/loan to Mortgagee. **Output:** complete Mortgage Deed with mortgage-type declaration, Mortgagor's covenants, Default + Mortgagee's-rights clauses (SARFAESI / IBC / Order 34 CPC cross-references where applicable), mandatory **no-clog-on-redemption** clause, re-conveyance-on-redemption clause.
+**Statutory authority:** TPA 1882 Section 58 (six mortgage types — simple / conditional sale / usufructuary / English / equitable by deposit of title deeds / anomalous) + Section 59 (mode of execution: registered + two attesting witnesses for non-equitable mortgages of ₹100+) + Section 60 (right of redemption — no-clog discipline) + Section 67 (foreclosure / sale) + Indian Stamp Act Article 40 (ad valorem on secured amount) / Article 6 (equitable mortgage memorandum, lower rate). **Use case:** Mortgagor creates registered mortgage to secure debt/loan to Mortgagee. **Output:** complete Mortgage Deed with mortgage-type declaration, Mortgagor's covenants, Default + Mortgagee's-rights clauses (SARFAESI / IBC / Order 34 CPC cross-references where applicable), mandatory **no-clog-on-redemption** clause, re-conveyance-on-redemption clause.
 
 ### 10. `title-investigation-report-draft`
 
@@ -131,7 +131,7 @@ The plugin ships with ten instrument-type skills, each covering a distinct prope
 
 ### Shared infrastructure skills
 
-- **`_drafting_common`** — anti-pollution rules, property privacy firewall, AI-style-marker blacklist (with conveyancing-register preservation — *"hereby"* and *"thereby"* are STANDARD in conveyancing, preserved), citation discipline, **Indian Stamp Act 1899 + State Stamp Act schedule discipline**, **Registration Act 1908 + Section 17 / 17(1A) + Section 49 / Section 53A TPA discipline**, ***Suraj Lamp* (2012) discipline** (mandatory), ***Kale* (1976) Family Settlement framework**, **Section 7 Indian Stamp Act partition discipline**, **Indian Trusts Act 1882 three-certainties rule**, **Wakf Act 1995 + Mussalman Wakf Validating Act 1913 wakf-essentials**, **Indian Easements Act 1882 dominant-servient-tenement rule**, **personal-law overlays** (HSA 1956 with post-2005 daughter-coparcener amendment / Mussalman Shariat 1937 / ISA 1925 Christian-Parsi), **Limitation Act 1963 Article map for property suits**.
+- **`_drafting_common`** — anti-pollution rules, `[Placeholder]` drafting-aid convention (and confidentiality notice), untrusted-document boundary, AI-style-marker blacklist (with conveyancing-register preservation — *"hereby"* and *"thereby"* are STANDARD in conveyancing, preserved), citation discipline, **Indian Stamp Act 1899 + State Stamp Act schedule discipline**, **Registration Act 1908 + Section 17 / 17(1A) + Section 49 / Section 53A TPA discipline**, ***Suraj Lamp* (2012) discipline** (mandatory), ***Kale* (1976) Family Settlement framework**, **Article 45 Indian Stamp Act / State Stamp Act partition discipline**, **Indian Trusts Act 1882 three-certainties rule**, **Wakf Act 1995 + Mussalman Wakf Validating Act 1913 wakf-essentials**, **Indian Easements Act 1882 dominant-servient-tenement rule**, **personal-law overlays** (HSA 1956 with post-2005 daughter-coparcener amendment / Mussalman Shariat 1937 / ISA 1925 Christian-Parsi), **Limitation Act 1963 Article map for property suits**.
 - **`_property_drafting_base`** — universal Indian property-instrument skeleton (Title -> Parties block -> Recitals with title-chain -> Operative Clauses -> Schedule of Property -> Encumbrance/Title warranties -> Stamping note -> Registration note -> Witnesses -> Signatures).
 
 ---
@@ -140,38 +140,46 @@ The plugin ships with ten instrument-type skills, each covering a distinct prope
 
 | Agent | What it reads | What it writes | Key property-domain specialisation |
 |---|---|---|---|
-| **`reader`** | Every file in the deal folder + the instrument-type skill's expected exhibits list | `deed-facts.md` with per-document audit log + privacy-firewalled placeholder mapping in the header | Privacy firewall — substitutes party names + PAN/Aadhaar + Survey/Municipal numbers + consideration figures + Ready Reckoner values + mutation entries + family-tree names before downstream AI processing |
-| **`format`** | `deed-facts.md` + `deed-config.md` + instrument-type SKILL.md + `_property_drafting_base` + State exemplar | `format-shell.md` with State Stamp Act + applicable Article + Ready Reckoner formula + Sub-Registrar circle + personal-law overlay pre-substituted | Resolves State Stamp Act and applicable Article per instrument-type; loads Ready Reckoner / Circle Rate / Guidance Value / Jantri framework |
+| **`reader`** | Every file in the deal folder + the instrument-type skill's expected exhibits list | `deed-facts.md` (and `deed-facts.docx`) with per-document audit log + optional `[Placeholder]` drafting-aid labels | Fact extraction + drafting-aid placeholder labels (`deed-facts.md` is passed to downstream agents; loaded documents are seen by the AI model) |
+| **`format`** | `deed-facts.md` + `deed-config.md` + instrument-type SKILL.md + `_property_drafting_base` + State exemplar | `format-shell.md` (and `format-shell.docx`) with State Stamp Act + applicable Article + Ready Reckoner formula + Sub-Registrar circle + personal-law overlay pre-substituted | Resolves State Stamp Act and applicable Article per instrument-type; loads Ready Reckoner / Circle Rate / Guidance Value / Jantri framework |
 | **`drafter`** | `deed-facts.md` + `format-shell.md` + instrument-type SKILL.md + `_property_drafting_base` + law PDFs + State exemplar | `draft-v1.md` + `draft-v1.docx` | Writes Title + Parties + Recitals (title-chain narrative) + Operative Clauses + Schedule + Encumbrance Warranties + Stamping note + Registration note + Witnesses + Signatures in formal conveyancing register; applies *Suraj Lamp* discipline (refuses GPA-Sale variants) |
-| **`verifier`** | `draft-v1.md` + `deed-facts.md` + `deed-config.md` + law PDFs + State exemplar | `verification-report.md` | Anti-hallucination + Section 17 Registration Act + Section 122-129 TPA gift-essentials + *Suraj Lamp* + Section 53A TPA + State Stamp Act cross-foot + Ready Reckoner cross-foot + personal-law overlay + Section 7 ISA partition + *Kale* family-settlement + Indian Trusts Act three-certainties + Wakf Act + Section 60 TPA no-clog + title-chain |
-| **`refiner`** | `draft-v1.md` + `verification-report.md` + `deed-config.md` + `deed-facts.md` | `draft-v2.md` + `draft-v2.docx` | Polish to formal Indian conveyancing register + internal numbering / Schedule cross-reference / defined-term consistency + privacy-firewall reversal (real values re-substituted from local mapping into final `.docx`) + stamping-and-registration-ready output |
-| **`overseer`** | `draft-v2.docx` + `deed-facts.md` + `deed-config.md` | `opposing-notes.md` + `final-draft.docx` | Opposing-party / Sub-Registrar / Stamp Authority critique — Gift acceptance gaps, Trust certainty defects, Wakf perpetuity-in-purpose, Partition share-aggregate mis-foot, Settlement *Kale*-framework gap, Mortgage clog-on-redemption, title-chain breaks, encumbrance non-disclosure, Stamp Act under-valuation |
+| **`verifier`** | `draft-v1.md` + `deed-facts.md` + `deed-config.md` + law PDFs + State exemplar | `verification-report.md` (and `verification-report.docx`) | Anti-hallucination + Section 17 Registration Act + Section 122-129 TPA gift-essentials + *Suraj Lamp* + Section 53A TPA + State Stamp Act cross-foot + Ready Reckoner cross-foot + personal-law overlay + Article 45 ISA / State Stamp Act partition + *Kale* family-settlement + Indian Trusts Act three-certainties + Wakf Act + Section 60 TPA no-clog + title-chain |
+| **`refiner`** | `draft-v1.md` + `verification-report.md` + `deed-config.md` + `deed-facts.md` | `draft-v2.md` + `draft-v2.docx` | Polish to formal Indian conveyancing register + internal numbering / Schedule cross-reference / defined-term consistency + substitutes values from `deed-facts.md` for remaining `[Placeholder]` labels during LLM pass + stamping-and-registration-ready output |
+| **`overseer`** | `draft-v2.md` + `deed-facts.md` + `deed-config.md` | `opposing-notes.md` + `opposing-notes.docx` + `final-draft.md` + `final-draft.docx` | Opposing-party / Sub-Registrar / Stamp Authority critique — Gift acceptance gaps, Trust certainty defects, Wakf perpetuity-in-purpose, Partition separated-share mis-foot, Settlement *Kale*-framework gap, Mortgage clog-on-redemption, title-chain breaks, encumbrance non-disclosure, Stamp Act under-valuation |
 
 ---
 
 ## Installation
 
-This is a Claude-compatible plugin in the Anthropic plugin format, designed to run inside the **Claude Desktop application** (available at <https://claude.ai/download>). The plugin folder location depends on your OS:
+This is a **Claude Code (CLI)** plugin in the Anthropic plugin format. Because the 6 agents rely on `${CLAUDE_PLUGIN_ROOT}` and `Bash` tool invocations to run `pair_md_to_docx.sh` and `fix_docx_tables.py`, **Claude Code (CLI)** is the primary supported environment.
 
-| OS | Plugin folder path |
-|---|---|
-| **macOS** | `~/Library/Application Support/Claude/plugins/` |
-| **Windows** | `%APPDATA%\Claude\plugins\` |
-| **Linux** | `~/.config/Claude/plugins/` |
+### Prerequisites (required for `.docx` generation)
 
-Clone the plugin into that folder:
+Every pipeline stage pairs its `.md` output with a `.docx` via `skills/_property_drafting_base/pair_md_to_docx.sh`, which requires:
+
+- **`pandoc`** (e.g., `brew install pandoc` on macOS, or `sudo apt-get install pandoc` on Debian/Ubuntu)
+- **Python 3** with **`python-docx`** installed from `requirements.txt`:
 
 ```bash
-# macOS / Linux
-cd ~/Library/Application\ Support/Claude/plugins
-git clone https://github.com/Wolfgangrush/indian-property-drafting-litigation.git indian-property-drafting
-
-# Windows (PowerShell)
-cd $env:APPDATA\Claude\plugins
-git clone https://github.com/Wolfgangrush/indian-property-drafting-litigation.git indian-property-drafting
+pip install -r requirements.txt
 ```
 
-Restart the Claude Desktop application. The plugin is auto-discovered on the next session start.
+### Installing via Claude Code CLI (recommended)
+
+```bash
+/plugin marketplace add Wolfgangrush/wolfgang-rush-marketplace
+/plugin install indian-property-drafting@wolfgang-rush
+```
+
+### Manual clone (Claude Code local plugins)
+
+```bash
+git clone https://github.com/Wolfgangrush/indian-property-drafting-litigation.git
+cd indian-property-drafting-litigation
+pip install -r requirements.txt
+```
+
+*(Note on Claude Desktop / Cowork: Claude Desktop does not automatically provide Claude Code's `${CLAUDE_PLUGIN_ROOT}` environment or `Bash` execution for cloned `.claude-plugin/plugin.json` folders unless configured with local tool access; use Claude Code CLI for full `.docx` pipeline execution.)*
 
 ### Verifying the install
 
@@ -242,7 +250,7 @@ parties:
 
 ### Step 3 — invoke the plugin
 
-Open Claude Desktop, navigate to the deal folder, and type:
+Open Claude Code in the deal folder, and run:
 
 > *draft gift deed*
 
@@ -269,7 +277,7 @@ The `state-config/exemplars/` folder contains one Markdown file per supported St
 - State-specific Apartment Ownership / Co-operative Societies / RERA / Land Reforms overlays
 - *Suraj Lamp* enforcement status
 
-Initial coverage in v0.1.0-alpha: Maharashtra · Karnataka · Tamil Nadu · Delhi · UP · Gujarat · West Bengal · Telangana. AP · Kerala · Rajasthan · MP · Odisha · Punjab · Haryana · Bihar · the North-Eastern States in v0.1.x.
+Initial coverage in v0.1.0-alpha (current release: v0.2.3-alpha): Maharashtra · Karnataka · Tamil Nadu · Delhi · UP · Gujarat · West Bengal · Telangana. AP · Kerala · Rajasthan · MP · Odisha · Punjab · Haryana · Bihar · the North-Eastern States in v0.x.
 
 ---
 
@@ -282,25 +290,24 @@ See `skills/_drafting_common/SKILL.md` for the full discipline framework. Headli
 - ***Suraj Lamp & Industries v. State of Haryana* (2012) 1 SCC 656 discipline** — GPA-Sale / Agreement-to-Sell-with-Possession-and-GPA / Will-with-GPA combinations DO NOT convey title; the Drafter refuses to draft such instruments
 - **Section 53A TPA agreement-to-sell discipline** — post-2001 registrability under Section 17(1A) Registration Act; part-performance protection requires written-and-signed + reasonable certainty + possession/payment/readiness
 - ***Kale v. Deputy Director* (1976) 3 SCC 119 framework** — five ingredients for valid Family Settlement
-- **Section 7 Indian Stamp Act 1899 partition discipline** — highest-share-aggregate-rate
+- **Article 45 Indian Stamp Act 1899 / State Stamp Act partition discipline** — duty on the separated share(s) after excluding the largest share
 - **Indian Trusts Act 1882 three-certainties rule** — Section 6 + 9
-- **Wakf Act 1995 + Mussalman Wakf Validating Act 1913 wakf-essentials** — permanent dedication / religious-pious-charitable purposes / mutawalli / Section 36 registration / perpetuity-in-ultimate-purpose (*Mahomed Mohsin v. Sahib Bakar*)
-- **Section 60 TPA no-clog-on-redemption discipline** — *Murarilal v. Devkaran*
+- **Wakf Act 1995 + Mussalman Wakf Validating Act 1913 wakf-essentials** — permanent dedication / religious-pious-charitable purposes / mutawalli / Section 36 registration / perpetuity-in-ultimate-purpose (Section 3(r) Wakf Act 1995)
+- **Section 60 TPA no-clog-on-redemption discipline**
 - **Personal-law overlays** — HSA 1956 + post-2005 daughter-coparcener (*Vineeta Sharma* 2020) / Mussalman Personal Law (Shariat) 1937 / ISA 1925
 - **Title-chain back to 30 years discipline** for Title Investigation Reports
 - **Bharatiya Sakshya Adhiniyam 2023 transition** — Section 65B IEA → Section 63 BSA
 
 ---
 
-## Privacy firewall — extra discipline for property content
+## Confidentiality and placeholder labels
 
-Property instruments contain highly sensitive material — KYC, PAN, Aadhaar, family-tree relationships, Survey/Municipal numbers, consideration figures, Ready Reckoner values, mutation entries. The plugin's privacy discipline:
+Property instruments contain highly sensitive material — KYC, PAN, Aadhaar, family-tree relationships, Survey/Municipal numbers, consideration figures, Ready Reckoner values, mutation entries. Users must be aware of how data actually flows:
 
-1. **Reader** substitutes every party name, PAN, Aadhaar, Survey No., Municipal No., Sub-Registrar registration reference, consideration figure, Ready Reckoner value, mutation entry, and family-tree name with structural placeholders before downstream processing.
-2. The placeholder → real-value mapping is stored in the header of `deed-facts.md` on the user's local machine **only**.
-3. **Format / Drafter / Verifier / Overseer** operate **only** on placeholder-substituted content. The underlying AI runtime never holds raw property descriptions or raw consideration figures.
-4. **Refiner** re-substitutes real values into the final `.docx`, strictly on the user's machine.
-5. `.gitignore` excludes `deed-facts.md` and `deed-config.md` so they cannot be committed accidentally.
+1. **No automatic pseudonymisation runs:** the case documents you load into your deal folder are sent to the AI model you use (Claude or Gemini), and the model sees real names, numbers, and figures.
+2. **`[Placeholder]` labels are a drafting aid, NOT a privacy control:** any `[Placeholder]` labels recorded in `deed-facts.md` (including any header mapping) are read by downstream agents (Format, Drafter, Verifier, Refiner, Overseer). No local gateway or offline re-substitution script is invoked.
+3. **Manual pre-masking for confidential matters:** if confidentiality requires it, remove or mask client identifiers before loading documents into your deal folder — you can use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository by hand as an optional manual step.
+4. `.gitignore` excludes `deed-facts.md` and `deed-config.md` so they cannot be committed accidentally to git.
 
 ---
 
@@ -338,7 +345,7 @@ Each plugin can be installed independently, each plugin's Rule 36 firewall is na
 
 Indian property practice currently has no open-source conveyancing-instrument-drafting infrastructure. The conveyancing register is centuries-old (English Conveyancing Act 1881 influenced our drafting style), the State Stamp Act schedules vary widely, the Ready Reckoner / Circle Rate / Guidance Value frameworks differ State-by-State, the *Suraj Lamp* (2012) discipline is widely under-enforced in practice (with GPA-Sale combinations still attempted by under-trained practitioners), and the personal-law overlays add depth that no foreign tool can address.
 
-This plugin codifies the universal conveyancing skeleton, the State-Stamp-Act framework, the *Suraj Lamp* discipline, the *Kale* family-settlement framework, the Indian Trusts Act three-certainties rule, the Wakf Act perpetuity-in-ultimate-purpose discipline, the Section 7 ISA partition rule, the personal-law overlays, and the title-chain methodology — into machine-readable form.
+This plugin codifies the universal conveyancing skeleton, the State-Stamp-Act framework, the *Suraj Lamp* discipline, the *Kale* family-settlement framework, the Indian Trusts Act three-certainties rule, the Wakf Act perpetuity-in-ultimate-purpose discipline, the Article 45 ISA partition rule, the personal-law overlays, and the title-chain methodology — into machine-readable form.
 
 Foreign legal-AI tools cannot fill this gap. The procedural conventions are jurisdiction-specific; the conveyancing register is Indian-English-distinct; the State Stamp Acts are unique-per-State; the personal-law overlays are unique to Indian conveyancing.
 
@@ -346,7 +353,8 @@ Foreign legal-AI tools cannot fill this gap. The procedural conventions are juri
 
 ## Roadmap
 
-- [x] **v0.1.0-alpha (current)** — universal conveyancing skeleton + 10 instrument-type skills + 6-agent pipeline + privacy firewall + Verifier disciplines + 8 State exemplars (Maharashtra · Karnataka · Tamil Nadu · Delhi · UP · Gujarat · West Bengal · Telangana)
+- [x] **v0.1.0-alpha** — universal conveyancing skeleton + 10 instrument-type skills + 6-agent pipeline + placeholder drafting-aid conventions + Verifier disciplines + 8 State exemplars (Maharashtra · Karnataka · Tamil Nadu · Delhi · UP · Gujarat · West Bengal · Telangana)
+- [x] **v0.2.3-alpha (current)** — transactional `reference.docx` + `pair_md_to_docx.sh` output-pairing across all 6 agents + `fix_docx_tables.py` table-width fix + unit/contract test suite
 - [ ] **v0.1.x** — bug fixes, register polish, formatting refinements; remaining 8+ State exemplars (Andhra Pradesh · Kerala · Rajasthan · MP · Odisha · Punjab · Haryana · Bihar · the North-Eastern States · Goa)
 - [ ] **v0.x onward** — additional instrument-type skills (Specific Performance Plaint · Cancellation of Instrument Plaint · Possession Suit · Adverse Possession Defence · Lis Pendens Notice · Lien Notice · Public Charitable Trust under State Public Trusts Acts) ; deeper RERA-overlay for under-construction projects; deeper personal-law nuances (Christian Wills + Parsi Chapter III-A + Muslim Hiba sub-school differences)
 - [ ] **v1.0.0** — stable release after community-validated formatting and field-testing

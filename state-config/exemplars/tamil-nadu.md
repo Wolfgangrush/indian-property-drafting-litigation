@@ -9,13 +9,13 @@
 |---|---|---|
 | Gift Deed (blood-relative) | 34 | 1% of market value (concessional) |
 | Gift Deed (non-relative) | 34 | Same as Sale (typically 7%) |
-| Exchange Deed | 32 | Higher leg at Sale rate; dual stamp |
+| Exchange Deed | 32 | Property of greatest value at Sale rate (verify counterpart duty if executed in duplicate) |
 | Release Deed (blood-relative) | 55 | 1% (concessional) |
 | Release Deed (non-relative) | 55 | Same as Sale |
 | Private Trust Deed | 64 | Linked to corpus value |
 | Wakf Deed (religious / charitable) | 65 | Concessional |
 | Easement Deed | 5(a) | Nominal |
-| Partition Deed | 46 (Section 7 ISA highest-share-aggregate) | 1% of market value, concessional among coparceners |
+| Partition Deed | 46 (separated share(s) excluding largest share) | 1% of market value, concessional among coparceners |
 | Family Settlement Deed | 58 | 1% of market value |
 | Mortgage Deed (registered) | 40 | Ad valorem on secured amount (0.5% - 4%) |
 | Equitable Mortgage Memorandum | 6 | Lower rate |

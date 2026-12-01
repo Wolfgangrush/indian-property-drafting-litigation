@@ -51,7 +51,7 @@ A settlement satisfying these five ingredients is recognised as a valid Family S
 | Pre-existing antecedent claim | YES (asserted; need not be proved) | YES (definite legal share) | NO (Donor has full title; Donee has no antecedent claim) |
 | Mutual relinquishment | YES (each Party gives up contesting claim) | YES (each Party relinquishes share in others' allotted portions) | NO (one-way transfer) |
 | Bona-fide family disputes | YES (existing or future) | Not necessarily | Not relevant |
-| Stamp rate | Article 58 concessional | Section 7 highest-share-aggregate concessional | Article 34 (concessional for family) |
+| Stamp rate | Article 58 concessional | Article 45 / State Article separated-share (excluding largest share) concessional | Article 34 (concessional for family) |
 | Witnesses | One sufficient (two preferred) | One sufficient | TWO MANDATORY (Section 123 TPA) |
 | Recognition | Public document on registration (Kale) | Public document on registration | Public document on registration |
 
